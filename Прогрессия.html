@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Прогрессия 1 день = 2,5 года</title>
+    <script type="text/javascript" src="/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=m2bgcptyVv9dIC-y0g1Lnwe4iS4lrJ6y_HUotlOskqc5IlbPjHLvqUro8WRqf8PrCrCU80TzreItOtRfdhtVbslKsyCXhUXgZwoQB9xPdN_KBp3jJgMFlyGN_ajagGttAno9-6-w32Y1D9d8jwWPDx8UrmFrlLomS3m7Jsk-jl7XxS7Or69K9TycHDSdCO_Jrf54dIMUgAVNBKHhIGY2xmSOg-fSBb6ifbIIqOquSJgvJXEi_vRYYbrF7tA6DgedEymBeBtoLQ3dbtqiR2mjW8fFG2vPYbg9-QiV3aRTie4SnS-c6x5J64nWesX66zEWgayzjC_ZYOQnbQfLYJC3yz226tsZ-9_NLKX7zxIXNwlbOp_E1vXI0LwdfONgD4PGpQr96mBB3rJbTVbhnAKDuTWWCzXCYFcUDLHwbu3cZUS2uCPUkgnBTCceH3VxGIKBajZHhL-qYGwvT9dWseHxa0ddCCzgyLBsSDxBd2Ner8LQDbvNuaJ7r_g5ulmT9DA4oLUGXgoBBTXKGAZyGBV2R-SKaBV4HhLF4f75i3L1LVs55qAIILHhgcJJTvaSW2XXI-Qin-S4rVGZ3sAdWAdhGm_QRN_K06OAEKMO3GSXC6miTl2i6tGXINAv3V0l-oi42Bu8TjYsiRHgSeXEPHu6IyXiGzPRYhkC__HH11rTjHCTwAfeW5wi7CL0K_shUZdmy7o-nphuXEe6lNPSjlIil_448AEtjxid-SUMFaEDdjxBqNXXgKuUXz0WNbubTdMM8ZiwmVBz9BB2YtD4VCr5zEIV3Z6Mq1G3m5IDafmdkFKWQAnNZUYBdwcnAlbPkGuKNoK8Tb0IVw3KFHdxA2ORN8i7lokWyvsC5JjiBHxPI1IboEP8IvV0_HhdbvizjDqnHCP8Rwz0EIiAGZ_H-ow64U_fBm1Y9j3raP8tQiKJhgsszrvz2UbHSMFzK6yB0iQdV8S_NPih8vUUequSSP4jrHYGl1WKbHaVtoROQfgI-a1bDB5ruM3FIgqPGUxkWdIFIglJClFDz9EmBWprWI50mw" charset="UTF-8"></script><style>
+        body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; }
+        .result { margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 10px; text-align: center; }
+        .example { font-size: 0.8rem; color: #555; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>🌙 75-летняя прогрессия (1 день = 2,5 года)</h2>
+    <label>Дата рождения:</label>
+    <input type="date" id="birth">
+    <label>Дата события:</label>
+    <input type="date" id="event">
+    <button onclick="calculate()">Рассчитать дату прогрессии</button>
+    <div class="result" id="result">Здесь появится результат</div>
+    <div class="example">
+        ⚡ Пример: событие в 15 лет → прогрессия строится на 6-летие
+    </div>
+
+    <script>
+        function calculate() {
+            let birthInput = document.getElementById('birth').value;
+            let eventInput = document.getElementById('event').value;
+            
+            if (!birthInput || !eventInput) {
+                document.getElementById('result').innerHTML = '❌ Заполните обе даты';
+                return;
+            }
+            
+            let birth = new Date(birthInput);
+            let event = new Date(eventInput);
+            
+            if (birth >= event) {
+                document.getElementById('result').innerHTML = '❌ Ошибка: дата события должна быть позже даты рождения';
+                return;
+            }
+            
+            let days = (event - birth) / (1000 * 3600 * 24);
+            let progDays = days / 2.5;
+            let progDate = new Date(birth);
+            progDate.setDate(birth.getDate() + progDays);
+            
+            document.getElementById('result').innerHTML = `📅 Прогрессию строить на: <strong>${progDate.toLocaleDateString('ru-RU')}</strong><br>(+${progDays.toFixed(1)} дней от рождения)`;
+        }
+    </script>
+</body>
+</html>
